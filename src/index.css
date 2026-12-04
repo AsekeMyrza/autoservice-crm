@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── Design tokens ─────────────
+   Семантические цвета задаются переменными и переопределяются в .dark,
+   поэтому классы вида bg-surface / text-ink работают в обеих темах. */
+@theme {
+  --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Onest', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f3f2ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f7f4;
+  --color-surface-3: #efede8;
+  --color-line: #e5e3dd;
+  --color-line-strong: #d4d1c9;
+  --color-ink: #16171a;
+  --color-ink-2: #474950;
+  --color-muted: #85878e;
+
+  --color-accent: #ff5a1f;
+  --color-accent-hover: #ec4a10;
+  --color-accent-ink: #c2410c;
+  --color-accent-soft: #ffeadf;
+
+  --color-graphite: #14161a;
+  --color-graphite-2: #1d2025;
+  --color-graphite-3: #262a31;
+  --color-graphite-line: #2b2f36;
+
+  --color-series-1: #2a78d6;
+  --color-series-2: #eb6834;
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-pop: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-in: slide-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(6px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0e0f12;
+  --color-surface: #16181c;
+  --color-surface-2: #1b1e22;
+  --color-surface-3: #23262c;
+  --color-line: #272a30;
+  --color-line-strong: #353940;
+  --color-ink: #f1f0ec;
+  --color-ink-2: #c0c0ba;
+  --color-muted: #82848b;
+  --color-accent-ink: #ff8352;
+  --color-accent-soft: #3a1d12;
+  --color-graphite: #0b0c0e;
+  --color-graphite-2: #15171b;
+  --color-graphite-3: #1e2126;
+  --color-graphite-line: #22252b;
+  --color-series-1: #3987e5;
+  --color-series-2: #d95926;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 25%, transparent);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator,
+  .dark input[type='time']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  /* чертёжная сетка — фон для «героических» блоков */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-line-strong) 55%, transparent) 0 1px,
+      transparent 1px 7px
+    );
+  }
+}
+
+/* Печатные формы всегда в светлой палитре, даже при тёмной теме интерфейса */
+.doc-light {
+  color-scheme: light;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f3f1;
+  --color-surface-3: #ebebe8;
+  --color-line: #d4d4d0;
+  --color-line-strong: #8f8f8a;
+  --color-ink: #111111;
+  --color-ink-2: #333333;
+  --color-muted: #5f5f5a;
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  main {
+    padding: 0 !important;
+  }
+}
